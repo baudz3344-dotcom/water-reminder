@@ -1,3 +1,5 @@
+import { UndoIcon } from '../ui/Icons'
+
 type UndoButtonProps = {
   amountMl: number
   time: string
@@ -9,9 +11,11 @@ export default function UndoButton({ amountMl, time, onUndo }: UndoButtonProps) 
     <button
       type="button"
       onClick={onUndo}
-      className="w-full rounded-xl border-2 border-sky-200 bg-white px-4 py-2 text-sm font-semibold text-sky-800"
+      aria-label={`Hoàn tác lần ghi gần nhất: ${amountMl} ml lúc ${time}`}
+      className="mx-auto mt-4 flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium text-tide transition active:bg-mist"
     >
-      Hoàn tác lần ghi gần nhất: {amountMl} ml lúc {time}
+      <UndoIcon size={16} />
+      Hoàn tác: {amountMl} ml lúc {time}
     </button>
   )
 }

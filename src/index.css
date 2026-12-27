@@ -1,1 +1,79 @@
 @import "tailwindcss";
+
+@theme {
+  --font-sans: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+
+  --color-foam: #f1fbf9;
+  --color-mist: #d9f3ef;
+  --color-lagoon: #3cc5c8;
+  --color-tide: #0e8fa8;
+  --color-abyss: #073b4c;
+  --color-coral: #ff8a5b;
+
+  --animate-wave-front: wave-front 6s linear infinite;
+  --animate-wave-back: wave-back 10s linear infinite;
+  --animate-ring: ring 2.2s ease-out infinite;
+
+  @keyframes wave-front {
+    to {
+      transform: translateX(-120px);
+    }
+  }
+  @keyframes wave-back {
+    from {
+      transform: translateX(-96px);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+  @keyframes ring {
+    0% {
+      transform: scale(0.85);
+      opacity: 0.6;
+    }
+    100% {
+      transform: scale(1.7);
+      opacity: 0;
+    }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    background-color: #f1fbf9;
+  }
+
+  body {
+    margin: 0;
+    display: flow-root; /* giữ lề của khung ứng dụng nằm trong nền, không để lộ màu nền gốc */
+    min-height: 100dvh;
+    color: var(--color-abyss);
+    background: linear-gradient(180deg, #a9e6ea 0%, #d3f4f0 42%, #f1fbf9 100%);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Máy tính: nền đậm hơn để khung ứng dụng nổi lên như một chiếc điện thoại */
+  @media (min-width: 768px) {
+    html {
+      background-color: #073b4c;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0e8fa8 0%, #073b4c 100%);
+    }
+  }
+
+  button {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    cursor: pointer;
+  }
+
+  /* Cỡ chữ từ 16px trở lên để iPhone không tự phóng to khi bấm vào ô nhập */
+  input {
+    font-size: 16px;
+  }
+}
